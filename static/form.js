@@ -1,4 +1,4 @@
-var form = document.getElementById("profile-form");
+var form = document.getElementById("profile-form-js");
 
 form.addEventListener("submit", function (e) {
     e.preventDefault(); 

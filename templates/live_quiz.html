@@ -1,10 +1,12 @@
 {% extends "base.html" %} {% block title %} Quiz {% endblock %} {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}" />
-<script ></script>
-{% endblock %} {% block main%}
+<script src="{{ url_for('static', filename='live_quiz.js') }}"></script> 
+{% endblock %} {% block main %}
 <main class="container">
   <h1>JavaScript Quiz</h1>
   <section id="quizPanel">
+    <p id="loading" hidden>Loading...</p> 
+    <p id="error" hidden>Error...</p>
     <p id="progress"></p>
     <h2 id="questionText"></h2>
     <div id="choices"></div>
@@ -25,5 +27,4 @@
     <pre id="correction"></pre>
   </section>
 </main>
-<script src="{{ url_for('static', filename='quiz.js') }}"></script>
 {% endblock %}

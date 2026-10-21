@@ -59,7 +59,9 @@ def home():
 
         {"week": 5, "title": "Quiz Application", "url": "/quiz"},
 
-        {"week": 6, "title": "Engineering Student Profile (JS)", "url": "/submit-profile"}
+        {"week": 6, "title": "Engineering Student Profile (JS)", "url": "/submit-profile-js"},
+
+        {"week": 7, "title": "Live Quiz with Fetch", "url": "/live-quiz"}, 
     ]
     return render_template("index.html", weekly_work=weekly_work)
 
@@ -145,6 +147,24 @@ def submit_profile():
 
     # First visit (GET): just show the empty form.
     return render_template("profile-form.html")
+
+@app.route("/submit-profile-js", methods=["GET", "POST"])
+def submit_profile_js():
+    """
+    GET  -> show the profile form (you build templates/profile_form.html).
+    POST -> read the submitted fields and show the profile page
+            (templates/profile.html, which extends your base.html).
+    """
+    if request.method == "POST":
+        data = request.form.to_dict()                   # all single-value fields
+        skills = request.form.getlist("skills")         # checkboxes -> list
+        software = request.form.getlist("software")     # multiple <select> -> list
+        return render_template(
+            "profile.html", data=data, skills=skills, software=software
+        )
+
+    # First visit (GET): just show the empty form.
+    return render_template("profile-form-js.html")
 
 
 @app.route("/nocss-submit-profile", methods=["GET", "POST"])

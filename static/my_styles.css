@@ -1,65 +1,36 @@
+
 /* =========================================================
    GIN446 — WEB PROGRAMMING PORTFOLIO
    Main Website Stylesheet
-
-   Design:
-   - Warm neutral background
-   - Elegant muted gold accent
-   - Montserrat headings
-   - Raleway paragraphs
-   - Responsive light/dark mode
-   - Sticky header/navigation/footer
-   - Smooth page and content animations
+   Warm neutral design • Muted gold • Responsive light/dark
    ========================================================= */
 
-
-/* =========================================================
-   FONTS
-   ========================================================= */
-
+/* FONTS */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600&display=swap');
 
-
-/* =========================================================
-   DESIGN TOKENS
-   ========================================================= */
-
+/* DESIGN TOKENS */
 :root {
-    --background: #fdfbf8;
-    --surface: #ffffff;
-    --text: #1f2937;
-    --text-muted: #6b7280;
-
-    --accent: #b89b5e;
-    --accent-dark: #967a3f;
-
-    --border: #e5e0dc;
-    --soft-accent: #f7f3e8;
-
-    --soft-code: #f3efec;
-
-    --shadow-small:
-        0 4px 14px rgba(55, 52, 31, 0.05);
-
-    --shadow-medium:
-        0 8px 24px rgba(31, 41, 55, 0.08);
-
+    --background: #FBF9F4;
+    --surface: #FFFFFF;
+    --text: #292720;
+    --text-muted: #777267;
+    --accent: #B69A5A;
+    --accent-dark: #8C713A;
+    --border: #E5DECF;
+    --soft-accent: #F5F0E4;
+    --soft-code: #F2EFE8;
+    --background-shape-1: #E7DCC1;
+    --background-shape-2: #D2BE91;
+    --shadow-small: 0 4px 14px rgba(62, 52, 30, 0.05);
+    --shadow-medium: 0 8px 24px rgba(62, 52, 30, 0.08);
     --radius-small: 20px;
     --radius-medium: 35px;
     --radius-large: 50px;
-
     --content-width: 1800px;
-
-    /* Soft background shapes */
-    --background-shape-1: #e8dcc0;
-    --background-shape-2: #d8c9a5;
-
-    /* Typography */
     --font-heading: 'Montserrat', Arial, sans-serif;
     --font-body: 'Raleway', Arial, sans-serif;
     --font-code: Consolas, monospace;
 
-    /* Spacing values (kept identical to the original stylesheet) */
     --space-1em: 1em;
     --space-1px: 1px;
     --space-2px: 2px;
@@ -96,11 +67,7 @@
     --space-144px: 144px;
 }
 
-
-/* =========================================================
-   GENERAL
-   ========================================================= */
-
+/* GENERAL */
 * {
     box-sizing: border-box;
 }
@@ -113,200 +80,148 @@ html {
 body {
     position: relative;
     isolation: isolate;
-
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-
-    background-color: var(--background);
-    color: var(--text);
-
-    font-family: var(--font-body);
-    line-height: 1.7;
-
     display: flex;
     flex-direction: column;
-
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
     overflow-x: hidden;
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.7;
 }
 
-
-/* =========================================================
-   SOFT BACKGROUND SHAPES
-   ========================================================= */
-
+/* SOFT BACKGROUND SHAPES */
 body::before,
 body::after {
     content: "";
     position: fixed;
     z-index: -1;
-
     border-radius: 50%;
     pointer-events: none;
-
     filter: blur(90px);
 }
-
-
-/* Large soft shape */
 
 body::before {
     width: 420px;
     height: 420px;
-
     top: -120px;
     left: -100px;
-
     background: var(--background-shape-1);
     opacity: 0.6;
 }
 
-
-/* Second soft shape */
-
 body::after {
     width: 500px;
     height: 500px;
-
     right: -160px;
     bottom: -140px;
-
     background: var(--background-shape-2);
     opacity: 0.45;
 }
 
-/* =========================================================
-   HOME PAGE ONLY
-   ========================================================= */
+/* HOME PAGE */
+.home-main {
+    width: 90%;
+    margin: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
 
-    .home-main {
-        width: 90%;
-        margin-left: auto;
-        margin-right: auto;
-        margin-top: auto;
-        margin-bottom: auto;
-        padding: 0;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
+.home-main section {
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--space-35px);
+    background: rgba(186, 149, 47, 0.066);
+    border: 1px solid var(--accent-dark);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-medium);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
 
-    .home-main section {
-        margin-right: auto;
-        margin-left: auto;
-        padding: var(--space-35px);
+.home-main h2 {
+    margin-top: 0;
+    font-family: var(--font-heading);
+    font-size: 50px;
+    text-align: center;
+}
 
-        background-color: rgba(186, 149, 47, 0.066);
+.home-main h2::after {
+    width: 35%;
+    margin: auto;
+}
 
-        border: 1px solid var(--accent-dark);
-        border-radius: var(--radius-large);
-        box-shadow: var(--shadow-medium);
+.home-main ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin: var(--space-16px);
+    list-style: none;
+}
 
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-    }
+.home-main li {
+    margin: 0;
+}
 
-    .home-main h2 {
-        font-family: var(--font-heading);
+.home-main li a {
+    margin-left: auto;
+    margin-right: auto;
+    min-height: auto;
+    padding: var(--space-16px) var(--space-20px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-small);
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.4s ease;
+}
 
-        font-size: 50px;
+.home-main li a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    border-radius: 38px;
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+}
 
-        text-align: center;
+.home-main li a:hover {
+    transform: translateY(-2px);
+    background: var(--soft-accent);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(184, 155, 94, 0.16);
+}
 
-        margin-top: 0;
-    }
-
-    .home-main h2::after {
-        width: 35%;
-        margin: auto;
-    }
-
-    .home-main ul {
-        list-style: none;
-
-        margin: var(--space-16px);
-
-        display: grid;
-
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    }
-
-    .home-main li {
-        margin: 0;
-    }
-
-    .home-main li a {
-        margin-left: auto;    
-        margin-right: auto;
-
-        min-height: auto;
-        padding: var(--space-16px) var(--space-20px);
-
-        background-color: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 50px;
-        color: var(--text);
-    
-        font-family: var(--font-heading);
-        font-size: 0.90rem;
-        font-weight: 600;
-
-        text-decoration: none;
-        box-shadow: var(--shadow-small);
-
-        transition:
-            transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-            background-color 0.35s ease,
-            border-color 0.35s ease,
-            box-shadow 0.4s ease;
-    }
-
-    .home-main li a::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-color: var(--accent);
-        border-radius: 38px;
-        transform: translateX(-100%);
-        transition: transform 0.7s ease;
-        z-index: -1;
-    }
-
-    .home-main li a:hover {
-        transform: translateY(-2px);
-        background-color: var(--soft-accent);
-        border-color: var(--accent);
-        box-shadow: 0 8px 20px rgba(184, 155, 94, 0.16);
-    }
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
+/* HEADER */
 header {
     position: sticky;
     top: 8px;
     z-index: 1000;
-
     width: min(86%, var(--content-width));
     margin: var(--space-40px) auto var(--space-25px);
     padding: var(--space-35px) var(--space-40px);
-
-    background-color:
-        color-mix(in srgb, var(--surface) 10%, transparent);
-
+    background: color-mix(in srgb, var(--surface) 10%, transparent);
     border: 1px solid var(--border);
     border-radius: var(--radius-large);
-
     box-shadow: var(--shadow-medium);
-
     text-align: center;
-
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-
     transition:
         padding 0.45s ease,
         border-radius 0.45s ease,
@@ -316,43 +231,29 @@ header {
 
 header h1 {
     margin: 0;
-
+    color: var(--text);
     font-family: var(--font-heading);
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     font-weight: 700;
-
-    color: var(--text);
     text-align: center;
-
-    transition:
-        font-size 0.45s ease,
-        transform 0.45s ease;
+    transition: font-size 0.45s ease, transform 0.45s ease;
 }
-
-
-/* Requested header title line */
 
 header h1::after {
     content: "";
     display: block;
-
     width: 90%;
     height: 2px;
-
     margin: var(--space-10px) auto 0;
-
-    background-color: var(--accent);
+    background: var(--accent);
     border-radius: 999px;
 }
 
 header p {
     margin: 0;
-
     color: var(--text-muted);
     font-size: 1rem;
-
     overflow: hidden;
-
     transition:
         opacity 0.4s ease,
         max-height 0.4s ease,
@@ -360,37 +261,27 @@ header p {
 }
 
 
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
+
+/* NAVIGATION */
 
 nav {
     position: sticky;
     top: 95px;
     z-index: 999;
-
-    width: min(80%, 1200px);
-    margin: 0 auto var(--space-30px);
-    padding: var(--space-14px) var(--space-18px);
-
-    background-color:
-        color-mix(in srgb, var(--surface) 10%, transparent);
-
-    border: 1px solid var(--border);
-    border-radius: 25px;
-
-    box-shadow: var(--shadow-small);
-
     display: flex;
-    justify-content: center;
     align-items: center;
-
-    gap: var(--space-8px);
+    justify-content: center;
     flex-wrap: nowrap;
-
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-
+    gap: var(--space-8px);
+    width: min(90%, 1400px);
+    margin: 0 auto var(--space-30px);
+    padding: var(--space-8px);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-medium);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transition:
         padding 0.45s ease,
         border-radius 0.45s ease,
@@ -406,26 +297,21 @@ nav h2::after {
     margin: var(--space-8px) auto 0;
 }
 
-nav a {
+nav > a {
+    flex: 0 1 auto;
     display: inline-block;
-
     margin: 0;
     padding: var(--space-8px) var(--space-15px);
-
-    background-color: var(--surface);
-
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
     border: 1px solid var(--border);
     border-radius: 8px;
-
     color: var(--text);
-
     font-family: var(--font-heading);
     font-size: 0.85rem;
     font-weight: 600;
-
+    text-align: center;
     text-decoration: none;
     white-space: nowrap;
-
     transition:
         transform 0.25s ease,
         background-color 0.25s ease,
@@ -433,37 +319,26 @@ nav a {
         box-shadow 0.25s ease;
 }
 
-nav a:hover {
-    background-color: var(--accent);
+nav > a:hover {
+    transform: translateY(-2px);
+    background: var(--accent);
     border-color: var(--accent);
     color: var(--text);
-
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 4px 12px rgba(184, 155, 94, 0.18);
+    box-shadow: 0 4px 12px rgba(184, 155, 94, 0.18);
 }
 
 
-/* =========================================================
-   MAIN CONTENT
-   ========================================================= */
-
+/* MAIN CONTENT */
 main {
     flex: 1;
-
     width: min(90%, var(--content-width));
+    min-width: 0;
     margin: 0 auto var(--space-40px);
     padding: var(--space-35px);
-
-    background-color: rgba(137, 104, 26, 0);
-
+    background: rgba(137, 104, 26, 0);
     border: 1px solid var(--border);
     border-radius: var(--radius-large);
-
     box-shadow: var(--shadow-small);
-
-    min-width: 0;
 }
 
 main > h1 {
@@ -473,32 +348,87 @@ main > h1 {
 main > h1::after {
     content: "";
     display: block;
-
     width: 45%;
     height: 2px;
-
     margin: var(--space-10px) auto 0;
-
-    background-color: var(--accent);
+    background: var(--accent);
     border-radius: 999px;
 }
 
+/* Remove animations and movement */
+main > h4:first-child,
+main > h4:nth-child(2),
+main > h4 a {
+    animation: none !important;
+    transition: none !important;
+}
 
-/* =========================================================
-   HEADINGS
-   ========================================================= */
+/* Home button — top-left */
+main > h4:first-child {
+    position: fixed;
+    top: 40%;
+    left: 16px;
+    z-index: 600;
+    margin: 0;
+}
 
+/* Back-to-top — bottom-center */
+main > h4:nth-child(2) {
+    position: fixed;
+    bottom: 40%;
+    left: 16px;
+    z-index: 1000;
+    margin: 0;
+}
+
+main > h4:nth-child(2) strong {
+    font-size: 0.9rem;
+    font-weight: 800;
+    transform: scaleX(1.7);
+}
+
+/* Clear, blurred button appearance */
+main > h4 a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--text);
+    background: color-mix(in srgb, var(--surface) 50%, transparent);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 16px rgba(226, 179, 108, 0.14);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    font-family: "Segoe UI Symbol", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* No hover animation */
+main > h4 a:hover {
+    transform: none;
+    animation: none;
+    transition: none;
+    color: var(--accent-dark);
+    background: color-mix(in srgb, var(--soft-accent) 80%, transparent);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+
+/* HEADINGS */
 h1,
 h2,
 h3 {
-    font-family: var(--font-heading);
     color: var(--text);
+    font-family: var(--font-heading);
 }
 
 h2 {
     margin-top: var(--space-35px);
     margin-bottom: var(--space-18px);
-
     font-size: 1.7rem;
     font-weight: 600;
 }
@@ -506,7 +436,6 @@ h2 {
 h3 {
     margin-top: var(--space-28px);
     margin-bottom: var(--space-12px);
-
     font-size: 1.3rem;
     font-weight: 600;
 }
@@ -514,42 +443,28 @@ h3 {
 h2::after {
     content: "";
     display: block;
-
     width: 100%;
     height: 2px;
-
     margin-top: var(--space-8px);
-
-    background-color: var(--accent);
+    background: var(--accent);
     border-radius: 999px;
 }
 
-/* =========================================================
-   3 KEY TECHNOLOGIES — THREE CARDS
-   ========================================================= */
-
+/* THREE KEY TECHNOLOGY CARDS */
 #keytech ~ h3 {
     display: inline-block;
     vertical-align: top;
-
     width: calc(33.333% - 14px);
-
     margin: var(--space-25px) var(--space-14px) var(--space-12px) 0;
     padding: var(--space-22px) var(--space-20px);
-
-    background-color: var(--surface);
-
+    background: var(--surface);
     border: 1px solid var(--border);
     border-top: 3px solid var(--accent);
-
     border-radius: 20px;
-
     box-shadow: var(--shadow-small);
-
     font-size: 1.15rem;
     font-weight: 600;
     text-align: center;
-
     transition:
         transform 0.25s ease,
         background-color 0.25s ease,
@@ -557,50 +472,32 @@ h2::after {
         box-shadow 0.25s ease;
 }
 
-
-/* Technology descriptions */
-
 #keytech ~ h3 + p {
     display: inline-block;
     vertical-align: top;
-
     width: calc(33.333% - 14px);
-
     margin: 0 var(--space-14px) var(--space-25px) 0;
     padding: 0 var(--space-20px);
-
     font-size: 0.9rem;
 }
 
-
-/* =========================================================
-   PARAGRAPHS
-   ========================================================= */
-
+/* PARAGRAPHS */
 p {
     margin-top: 0;
-
+    color: var(--text);
     font-family: var(--font-body);
     font-size: 1rem;
-
-    color: var(--text);
 }
 
 em {
     color: var(--text-muted);
 }
 
-
-/* =========================================================
-   LINKS
-   ========================================================= */
-
+/* GENERAL LINKS */
 a {
     color: var(--text);
-
     font-family: var(--font-body);
     font-weight: 600;
-
     text-decoration: none;
 }
 
@@ -609,116 +506,42 @@ a:hover {
 }
 
 
-/* =========================================================
-   H4 LINK CARDS
-   ========================================================= */
-
-h4 {
-    display: inline-block;
-
-    margin: var(--space-25px) 0;
-    padding: var(--space-10px) var(--space-20px);
-
-    background-color: var(--surface);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius-small);
-
-    box-shadow: var(--shadow-small);
-
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-
-    text-align: center;
-
-    transition:
-        transform 0.25s ease,
-        background-color 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-h4 a {
-    padding: var(--space-10px);
-    color: var(--text);
-    text-decoration: none;
-}
-
-h4:hover {
-    background-color: var(--soft-accent);
-    border-color: var(--accent);
-    color: var(--text);
-
-    transform: translateY(-2px);
-
-    cursor: pointer;
-
-    box-shadow:
-        0 6px 20px rgba(169, 140, 79, 0.25);
-}
-
-h4:hover a {
-    color: var(--accent-dark);
-}
-
-
-/* =========================================================
-   HISTORY SOURCE LINKS — CARDS
-   ========================================================= */
-
+/* HISTORY SOURCE LINKS */
 main a:not(nav a):not(h4 a) {
+    position: relative;
+    z-index: 0;
     display: inline-block;
-
+    vertical-align: middle;
+    overflow: hidden;
     margin: var(--space-6px) var(--space-6px) var(--space-6px) 0;
     padding: var(--space-9px) var(--space-14px);
-
-    background-color: var(--surface);
-
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 15px;
-
     color: var(--text);
-
     font-family: var(--font-body);
     font-size: 0.82rem;
     font-weight: 600;
-
     box-shadow: var(--shadow-small);
-
     transition:
         transform 0.25s ease,
         background-color 0.25s ease,
         border-color 0.25s ease,
         box-shadow 0.25s ease;
-
-    position: relative;
-    overflow: hidden;
-
-    z-index: 0;
-
-    vertical-align: middle;
 }
 
 main a:not(nav a):not(h4 a)::before {
     content: "";
-
     position: absolute;
-
+    z-index: -1;
     top: 0;
     left: 0;
-
     width: 100%;
     height: 100%;
-
-    background-color: var(--accent);
-
+    background: var(--accent);
     border-radius: 12px;
-
     transform: translateX(-100%);
-
     transition: transform 0.7s ease;
-
-    z-index: -1;
 }
 
 main a:not(nav a):not(h4 a):hover::before {
@@ -726,65 +549,40 @@ main a:not(nav a):not(h4 a):hover::before {
 }
 
 main a:not(nav a):not(h4 a):hover {
-    background-color: var(--surface);
+    transform: translateY(-2px);
+    background: var(--surface);
     border-color: var(--accent);
     color: var(--surface);
-
-    transform: translateY(-2px);
 }
 
-
-/* =========================================================
-   GENERAL SECTIONS
-   ========================================================= */
+/* SECTIONS AND ARTICLES */
+section,
+article {
+    min-width: 0;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    box-shadow: var(--shadow-small);
+}
 
 section {
     margin: var(--space-30px) 0;
     padding: var(--space-25px);
-
-    background-color:
-        color-mix(in srgb, var(--surface) 82%, transparent);
-
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent);
-
     border-radius: var(--radius-medium);
-
-    box-shadow: var(--shadow-small);
-
-    min-width: 0;
 }
-
-
-/* =========================================================
-   ARTICLES
-   ========================================================= */
 
 article {
     margin: var(--space-20px) 0;
     padding: var(--space-25px);
-
-    background-color:
-        color-mix(in srgb, var(--surface) 82%, transparent);
-
     border: 1px solid var(--border);
     border-radius: var(--radius-medium);
-
-    box-shadow: var(--shadow-small);
-
-    min-width: 0;
 }
 
 article h2,
 article h3 {
-    font-size: 1.7rem;
     margin-top: 0;
+    font-size: 1.7rem;
 }
-
-
-/* =========================================================
-   HISTORY CONTENT
-   ========================================================= */
 
 main > section h2 {
     font-size: 1.8rem;
@@ -794,11 +592,7 @@ main > section h3 {
     font-size: 1.35rem;
 }
 
-
-/* =========================================================
-   LISTS
-   ========================================================= */
-
+/* LISTS */
 ul,
 ol {
     padding-left: var(--space-25px);
@@ -808,305 +602,166 @@ li {
     margin-bottom: var(--space-8px);
 }
 
-
-/* =========================================================
-   CODE
-   ========================================================= */
-
+/* CODE */
 code {
     padding: var(--space-3px) var(--space-6px);
-
-    background-color: var(--soft-code);
-
+    background: var(--soft-code);
     border-radius: var(--radius-small);
-
-    font-family: var(--font-code);
     color: #7c5559;
+    font-family: var(--font-code);
+    overflow-wrap: anywhere;
 }
 
-
-/* =========================================================
-   HIGHLIGHT / KEY TECHNOLOGIES
-   ========================================================= */
-
+/* HIGHLIGHT */
 .highlight {
+    min-width: 0;
     padding: var(--space-20px);
-
-    background-color: var(--soft-accent);
-
+    background: var(--soft-accent);
     border: 1px solid var(--accent);
     border-radius: var(--radius-medium);
-
-    min-width: 0;
 }
 
 .highlight h3 {
     color: var(--accent-dark);
 }
 
-
-/* =========================================================
-   TABLES
-   ========================================================= */
-
+/* TABLES */
 table {
     width: 100%;
-
     margin: var(--space-25px) 0;
-
     border-collapse: collapse;
-
-    background-color: var(--surface);
+    background: var(--surface);
 }
 
 th,
 td {
     padding: var(--space-12px) var(--space-15px);
-
     border: 1px solid var(--border);
-
     text-align: left;
 }
 
 th {
-    background-color: var(--soft-accent);
-
+    background: var(--soft-accent);
     font-family: var(--font-heading);
     font-weight: 600;
 }
 
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
+/* FOOTER */
 footer {
     position: sticky;
     bottom: 8px;
     z-index: 900;
-
     width: min(87%, 1800px);
-
     margin: var(--space-25px) auto var(--space-10px);
     padding: var(--space-9px) var(--space-15px);
-
-    background-color:
-        color-mix(in srgb, var(--surface) 30%, transparent);
-
+    background: color-mix(in srgb, var(--surface) 30%, transparent);
     border: 1px solid var(--border);
     border-radius: 50px;
-
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-
     text-align: center;
-
     box-shadow: var(--shadow-small);
-
-    transition:
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 footer p {
     margin: var(--space-2px) 0;
-
     color: var(--text-muted);
-
     font-size: 0.95rem;
     line-height: 1.4;
 }
 
-
-/* =========================================================
-   DESKTOP SCROLL ANIMATIONS
-   ========================================================= */
-
+/* DESKTOP SCROLL ANIMATIONS */
 @media (min-width: 600px) {
-
     @supports (animation-timeline: scroll()) {
-
         header {
-            animation:
-                headerCompact linear both;
-
+            animation: headerCompact linear both;
             animation-timeline: scroll();
             animation-range: 0 180px;
         }
 
         @keyframes headerCompact {
-
-            from {
-                padding: var(--space-35px) var(--space-40px);
-            }
-
-            to {
-                padding: var(--space-5px) var(--space-30px);
-            }
+            from { padding: var(--space-35px) var(--space-40px); }
+            to { padding: var(--space-5px) var(--space-30px); }
         }
 
-
         header h1 {
-            animation:
-                titleScroll linear both,
-                titleCompact linear both;
-
-            animation-timeline:
-                scroll(),
-                scroll();
-
-            animation-range:
-                0 180px,
-                0 180px;
+            animation: titleScroll linear both, titleCompact linear both;
+            animation-timeline: scroll(), scroll();
+            animation-range: 0 180px, 0 180px;
         }
 
         @keyframes titleScroll {
-
-            from {
-                transform: scale(1);
-            }
-
-            to {
-                transform: scale(0.78);
-            }
+            from { transform: scale(1); }
+            to { transform: scale(0.78); }
         }
 
         @keyframes titleCompact {
-
-            from {
-                font-size: clamp(1.8rem, 4vw, 2.6rem);
-            }
-
-            to {
-                font-size: 2.03rem;
-            }
+            from { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+            to { font-size: 2.03rem; }
         }
 
-
         header p {
-            animation:
-                subtitleCompact linear both;
-
+            animation: subtitleCompact linear both;
             animation-timeline: scroll();
             animation-range: 0 180px;
         }
 
         @keyframes subtitleCompact {
-
             from {
                 opacity: 1;
                 max-height: 40px;
-                margin-top: var(--space-1em);
-                margin-bottom: var(--space-1em);
+                margin: var(--space-1em) 0;
             }
-
             to {
                 opacity: 0;
                 max-height: 0;
-                margin-top: 0;
-                margin-bottom: 0;
+                margin: 0;
             }
         }
 
-
         nav {
-            animation:
-                navCompact linear both;
-
+            animation: navCompact linear both;
             animation-timeline: scroll();
             animation-range: 0 180px;
         }
 
         @keyframes navCompact {
-
-            from {
-                padding: var(--space-14px) var(--space-18px);
-            }
-
-            to {
-                padding: var(--space-6px) var(--space-10px);
-            }
+            from { padding: var(--space-14px) var(--space-18px); }
+            to { padding: var(--space-6px) var(--space-10px); }
         }
     }
 
-
-    /* -----------------------------------------
-       Desktop content scroll animation
-       ----------------------------------------- */
-
     @supports (animation-timeline: view()) {
-
         main :is(a, p, h2, h3, ul, li):not(nav *),
         main :is(em):not(footer *) {
-
-            animation:
-                contentScroll linear both;
-
+            animation: contentScroll linear both;
             animation-timeline: view();
-
-            animation-range:
-                entry 0% exit 100%;
+            animation-range: entry 0% exit 100%;
         }
 
         @keyframes contentScroll {
-
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            25% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            75% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
+            0% { opacity: 0; transform: translateY(20px); }
+            25%, 75% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-10px); }
         }
     }
 }
 
-
-/* =========================================================
-   PAGE OPENING ANIMATION
-   Desktop only
-   ========================================================= */
-
+/* PAGE OPENING ANIMATION */
 @media (min-width: 600px) {
-
     body {
-        animation:
-            pageOpen 0.7s ease-out;
+        animation: pageOpen 0.7s ease-out;
     }
 
     @keyframes pageOpen {
-
-        from {
-            opacity: 0;
-            transform: translateY(8px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 }
 
-
-/* =====================================
-   STANDARD MOBILE SCREENS Portrait
-   ===================================== */
-
+/* MOBILE PORTRAIT */
 @media (min-width: 320px) and (max-width: 440px) and (max-height: 956px) and (orientation: portrait) {
-
     html {
         width: 100%;
         max-width: 100%;
@@ -1121,179 +776,99 @@ footer p {
         overflow-x: clip;
     }
 
-    /* HEADER */
-
     header {
-
-        position: sticky;
         top: 20px;
-        z-index: 1000;
         width: 88%;
         margin: auto auto var(--space-45px);
         padding: var(--space-20px) var(--space-12px);
-        box-sizing: border-box;
-        transform: none;
         border-radius: 30px;
-
-        transition:
-            padding 0.45s ease,
-            border-radius 0.45s ease,
-            background-color 0.45s ease,
-            box-shadow 0.45s ease;
+        animation: headerCompact linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 180px;
     }
 
-        header {
-    animation: headerCompact linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 180px;
-}
-
-        @keyframes headerCompact {
-
-            from {
-                padding: var(--space-20px) var(--space-12px);
-            }
-
-            to {
-                padding: var(--space-20px) var(--space-12px);
-            }
-        }
+    @keyframes headerCompact {
+        from, to { padding: var(--space-20px) var(--space-12px); }
+    }
 
     header h1 {
         font-size: 1.4rem;
         line-height: 1.2;
-
-        transition:
-            font-size 0.45s ease,
-            transform 0.45s ease;
+        animation: titleScroll linear both, titleCompact linear both;
+        animation-timeline: scroll(root), scroll(root);
+        animation-range: 0 180px, 0 180px;
     }
 
-        header h1 {
-    animation:
-        titleScroll linear both,
-        titleCompact linear both;
-    animation-timeline:
-        scroll(root),
-        scroll(root);
-    animation-range:
-        0 180px,
-        0 180px;
-}
-
-        @keyframes titleCompact {
-
-            from {
-                font-size: 1.22rem;
-            }
-
-            to {
-                font-size: 1.22rem;
-            }
-        }
+    @keyframes titleCompact {
+        from, to { font-size: 1.22rem; }
+    }
 
     header p {
-        font-size: .65rem;
-        line-height: 1.4;
         margin: auto;
+        font-size: 0.65rem;
+        line-height: 1.4;
+        animation: subtitleCompact linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100px;
     }
 
-    header p {
-    animation: subtitleCompact linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 100px;
-}
-
-        @keyframes subtitleCompact {
-
-            from {
-                opacity: 1;
-                max-height: 30px;
-                margin-top: var(--space-1em);
-                margin-bottom: var(--space-1em);
-            }
-
-            to {
-                opacity: 0;
-                max-height: 0;
-                margin-top: 0;
-                margin-bottom: 0;
-            }
+    @keyframes subtitleCompact {
+        from {
+            opacity: 1;
+            max-height: 30px;
+            margin: var(--space-1em) 0;
         }
-
-
-    /* NAVIGATION */
+        to {
+            opacity: 0;
+            max-height: 0;
+            margin: 0;
+        }
+    }
 
     nav {
-
-        position: sticky;
         top: 130px;
         z-index: 900;
         width: 88%;
-        margin: 0 auto var(--space-12px);
-        padding: var(--space-6px) var(--space-5px);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
+        margin: 0 auto;
+        padding: 1.5% 2.8% 2% 2.8%;
+
+        display: block;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
         gap: var(--space-3px);
-        box-sizing: border-box;
-        transform: none;
-        border-radius: 25px;
 
-        transition:
-            padding 0.45s ease,
-            border-radius 0.45s ease,
-            background-color 0.45s ease,
-            box-shadow 0.45s ease;
+        /* Scrolling navigation horizontally */
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+
+        border-radius: 20px;
+
+        /* fading left and right of navigation */
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
     }
 
-    nav h2 {
-
-        width: 100%;
-        flex-basis: 100%;
-        font-size: .82rem;
-        line-height: 1.2;
-        margin: 0 0 var(--space-3px);
-
-        transition:
-            font-size 0.45s ease,
-            transform 0.45s ease;
-    }
 
     nav a {
-
-        margin: 0;
-        padding: var(--space-5px) var(--space-7px);
-        font-size: .58rem;
-        line-height: 1.15;
+        padding: var(--space-5px) var(--space-8px);
+        font-size: 0.65rem;
+        line-height: 1.35;
         white-space: normal;
-        text-align: center;
-
-        transition:
-            padding 0.45s ease,
-            font-size 0.45s ease,
-            transform 0.45s ease;
     }
-
-
-    /* MAIN */
 
     main {
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        margin-top: auto;
-        margin-bottom: auto;
-        margin-left: auto;
-        margin-right: auto;
+        margin: auto;
         padding: var(--space-10px);
-        box-sizing: border-box;
     }
 
     main > h1 {
         font-size: 1.5rem;
         line-height: 1.2;
-        text-align: center;
     }
 
     h2 {
@@ -1309,168 +884,136 @@ footer p {
         line-height: 1.4;
     }
 
-    p, em:not(header em):not(footer *) {
+    p,
+    em:not(header em):not(footer *) {
         margin-left: var(--space-15px);
         margin-right: var(--space-15px);
-        font-size: .85rem;
+        font-size: 0.85rem;
         line-height: 1.65;
     }
 
     ul {
+        margin: 0 var(--space-15px) var(--space-6px) 0;
+        padding: 0;
+        font-size: 0.7rem;
         list-style: none;
-        padding-left: 0px;
-        padding-right: 0px;
-        margin-left: 0px;
-        margin-right: var(--space-15px);
-        font-size: .7rem;
-        margin-bottom: var(--space-6px);
     }
 
-    h4 {
-        font-size: .75rem;
+    main > h4:first-child {
+        position: sticky;
+        top: 22%;
+        margin: 0;
+        padding: 0 25px;
+    }
+        
+    main > h4:first-child strong {
+        font-family: "Segoe UI Symbol", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+        
+
+    main > h4:nth-child(2) {
+        position: fixed;
+        bottom:11.5%;
+        left: 80%;
+        margin: 0;
+        padding: 0;
     }
 
-/*=========================================================
-   HISTORY TIMELINE
-   ========================================================= */
+    main > h4:nth-child(2) strong {
+        font-family: "Segoe UI Symbol", sans-serif;
+        font-size: 0.6rem;
+        font-weight: 600;
+        transform: scaleX(1.9);
+    }
 
+    main > h4 a {
+        display: flex;
+        width: 35px;
+        height: 35px;
+    }
 
-    /* Timeline area */
-
+    /* HISTORY TIMELINE */
     #milestone ~ h3:not(#keytech ~ h3) {
         position: relative;
-
         margin: var(--space-20px) var(--space-15px) 0 var(--space-50px);
-        background-color: var(--surface);
-
-        border-color: var(--accent);
+        background: var(--surface);
         border: 1px solid var(--border);
-
         border-radius: var(--radius-medium);
-
         box-shadow: var(--shadow-small);
     }
 
-
-    /* Vertical timeline line */
-
     #milestone ~ h3:not(#keytech ~ h3)::before {
         content: "";
-
         position: absolute;
-
         left: -25px;
-        top: 0px;
+        top: 0;
         bottom: -43px;
-
-        height: auto;
         width: 2px;
-
-        background-color: var(--accent);
+        background: var(--accent);
         opacity: 0.65;
     }
 
-
-    /* Timeline dot */
-
     #milestone ~ h3:not(#keytech ~ h3)::after {
         content: "";
-
         position: absolute;
-
         left: -35px;
         top: 22px;
-
         width: 14px;
         height: 14px;
-
-        background-color: var(--accent);
-
+        background: var(--accent);
         border: 4px solid var(--surface);
         border-radius: 50%;
-
-        box-shadow:
-            0 0 0 2px var(--accent);
+        box-shadow: 0 0 0 2px var(--accent);
     }
-
-
-    /* First timeline event */
 
     #milestone + h3::before {
         top: 25px;
     }
 
-
-    /* Last timeline event */
-
     #milestone ~ h3:not(#keytech ~ h3):has(+ p + em + h2)::before {
         bottom: 0;
     }
-
-
-    /* Description under each event */
 
     #milestone ~ h3:not(#keytech ~ h3) + p {
         margin: 0 0 0 var(--space-30px);
         padding: var(--space-14px) var(--space-24px) 0;
     }
 
-
-    /* "Why it mattered" text */
-
     #milestone ~ h3:not(#keytech ~ h3) + p + em {
         display: block;
-
         margin: var(--space-10px) var(--space-15px) 0 var(--space-30px);
-
         color: var(--text-muted);
     }
-
-
-    /* Source lists */
 
     #milestone ~ h3:not(#keytech ~ h3) ~ ul {
         margin-left: var(--space-30px);
     }
-
-
-    /* Source text */
 
     #milestone ~ h3:not(#keytech ~ h3) ~ em {
         margin-left: var(--space-30px);
         color: var(--text-muted);
     }
 
-
-    /* Space before the Key Technologies section */
-
     #keytech {
         margin-top: var(--space-60px);
     }
 
-
-/* =========================================================
-   3 KEY TECHNOLOGIES — Horizontal specific for mobile
-   ========================================================= */
-
+    /* TECHNOLOGY CARDS */
     #keytech ~ h3 {
-
         display: block;
         width: auto;
         margin: var(--space-20px) var(--space-15px) var(--space-12px);
         padding: var(--space-22px) var(--space-20px);
-        box-sizing: border-box;
-
-        background-color: var(--surface);
+        background: var(--surface);
         border: 1px solid var(--border);
         border-top: 3px solid var(--accent);
         border-radius: 20px;
         box-shadow: var(--shadow-small);
-
         font-size: 1.15rem;
         font-weight: 600;
         text-align: center;
-
         transition:
             transform 0.25s ease,
             background-color 0.25s ease,
@@ -1478,31 +1021,21 @@ footer p {
             box-shadow 0.25s ease;
     }
 
-
-    /* Technology descriptions */
-
     #keytech ~ h3 + p {
-
         display: block;
         width: 100%;
         margin: 0 0 var(--space-25px);
         padding: 0 var(--space-20px);
-        box-sizing: border-box;
-
         font-size: 0.9rem;
     }
 
     #keytech ~ h3 + p + em {
         display: block;
         width: auto;
-        margin: 0 var(--space-15px) 0;
+        margin: 0 var(--space-15px);
         padding: 0;
-        box-sizing: border-box;
         font-size: 0.9rem;
     }
-
-
-    /* SECTIONS */
 
     section {
         margin: var(--space-20px) 0;
@@ -1518,26 +1051,22 @@ footer p {
         padding: var(--space-12px);
     }
 
-
-    /* WEEKLY WORK */
-
+    /* HOME PAGE */
     .home-main section {
         width: 100%;
         max-width: 100%;
-        box-sizing: border-box;
-        margin-top: auto;
-        margin-bottom: auto;
-        margin: var(--space-20px);
+        margin-left: auto;
+        margin-right: auto;
         padding: var(--space-12px);
+        box-sizing: border-box;
     }
 
     .home-main section h2 {
         width: 100%;
         max-width: 100%;
-        box-sizing: border-box;
         margin: auto;
-        font-size: 30px;
         padding: var(--space-12px);
+        font-size: 30px;
     }
 
     .home-main section h2::after {
@@ -1555,7 +1084,7 @@ footer p {
 
     .home-main section li {
         width: 100%;
-        max-width: 100%;
+        max-width: 90%;
         min-width: 0;
         margin: 0 0 var(--space-10px);
         padding: 0;
@@ -1564,22 +1093,18 @@ footer p {
 
     .home-main section li a {
         display: block;
-        font-size: .75rem;
         width: 100%;
-        max-width: 80%;
-        min-width: 0;
-        box-sizing: content-box;
-        margin-left:0px;
+        max-width: 100%;
+        margin-left: auto;
         margin-right: auto;
-        margin-top: auto;
-        margin-bottom: auto;
         padding: var(--space-12px);
+        font-size: 0.75rem;
+        box-sizing: content-box;
         overflow-wrap: anywhere;
     }
 
 
-    /* TABLES */
-
+    /* TABLES AND CODE */
     table {
         display: block;
         width: 100%;
@@ -1590,7 +1115,7 @@ footer p {
     th,
     td {
         padding: var(--space-8px) var(--space-10px);
-        font-size: .78rem;
+        font-size: 0.78rem;
     }
 
     pre {
@@ -1598,76 +1123,23 @@ footer p {
         overflow-x: auto;
     }
 
-    code {
-        overflow-wrap: anywhere;
-    }
-
-
     /* FOOTER */
-
     footer {
-        position: sticky;
         bottom: 8px;
-        z-index: 900;
         width: 88%;
         margin: var(--space-18px) auto var(--space-8px);
         padding: var(--space-8px) var(--space-10px);
-        box-sizing: border-box;
-        transform: none;
         animation: none;
         border-radius: 22px;
     }
 
     footer p {
         margin: var(--space-2px) 0;
-        font-size: .63rem;
+        font-size: 0.63rem;
         line-height: 1.35;
         animation: none;
     }
 
-    /* -----------------------------------------
-       Desktop content scroll animation
-       ----------------------------------------- */
-
-    @supports (animation-timeline: view()) {
-
-        main :is(a, p, h2, h3, ul, li):not(nav *),
-        main :is(em):not(footer *) {
-
-            animation:
-                contentScroll linear both;
-
-            animation-timeline: view();
-
-            animation-range:
-                entry 0% exit 100%;
-        }
-
-        @keyframes contentScroll {
-
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            25% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            75% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-        }
-    }
-
-    /* Prevent source links from fading in landscape */
     #milestone ~ h3:not(#keytech ~ h3) + p + em,
     #milestone ~ h3:not(#keytech ~ h3) ~ em,
     #keytech ~ h3 + p + em {
@@ -1677,216 +1149,166 @@ footer p {
         transform: none;
         filter: none;
     }
-
 }
 
-/* =========================================================
-   STANDARD MOBILE SCREENS Landscape
-   ========================================================= */
-
+/* MOBILE LANDSCAPE */
 @media (min-width: 660px) and (max-width: 956px) and (max-height: 440px) and (orientation: landscape) {
-
     html {
         scroll-padding-top: var(--space-88px);
     }
 
-
-    /* ================= HEADER ================= */
-
     header {
-        position: sticky;
         top: 15px;
-        z-index: 1000;
         width: 88%;
         max-width: 85%;
         margin: var(--space-4px) auto var(--space-6px);
-        padding: var(--space-12px) var(--space-18px);
+        padding: var(--space-10px) var(--space-18px);
         border-radius: 40px;
-        box-sizing: border-box;
-        animation-range: 0 80px;
-        transition:
-            padding 0.18s ease,
-            margin 0.18s ease,
-            border-radius 0.18s ease,
-            box-shadow 0.18s ease;
+        animation: headerCompact linear both;
+        animation-timeline: scroll();
+        animation-range: 0 180px;
+    }
+
+    @keyframes headerCompact {
+        from { padding: var(--space-10px) var(--space-18px); }
+        to { padding: var(--space-5px) var(--space-30px); }
     }
 
     header h1 {
-        font-size: .9rem;
-        line-height: 1.12;
         margin: 0;
-        animation-range: 0 80px;
-        transition:
-            font-size 0.18s ease,
-            transform 0.18s ease;
+        font-size: 1.3rem;
+        line-height: 1.12;
+        animation: titleScroll linear both, titleCompact linear both;
+        animation-timeline: scroll(), scroll();
+        animation-range: 0 180px, 0 180px;
+    }
+
+    @keyframes titleCompact {
+        from { font-size: 1.3rem; }
+        to { font-size: 1.2rem; }
     }
 
     header h1::after {
-        display:block;
+        display: block;
     }
 
     header p {
+        margin: var(--space-3px) 0 0;
         font-size: 0.8rem;
         line-height: 1.15;
-        margin: var(--space-3px) 0 0;
-        animation-range: 0 80px;
-        transition:
-            opacity 0.18s ease,
-            max-height 0.18s ease,
-            margin 0.18s ease;
+        animation: subtitleCompact linear both;
+        animation-timeline: scroll();
+        animation-range: 0 180px;
     }
 
-    header {
-            animation:
-                headerCompact linear both;
-
-            animation-timeline: scroll();
-            animation-range: 0 180px;
+    @keyframes subtitleCompact {
+        from {
+            opacity: 1;
+            max-height: 40px;
+            margin: var(--space-1em) 0;
         }
-
-        @keyframes headerCompact {
-
-            from {
-                padding: var(--space-10px) var(--space-18px);
-            }
-
-            to {
-                padding: var(--space-5px) var(--space-30px);
-            }
+        to {
+            opacity: 0;
+            max-height: 0;
+            margin: 0;
         }
-
-
-        header h1 {
-            animation:
-                titleScroll linear both,
-                titleCompact linear both;
-
-            animation-timeline:
-                scroll(),
-                scroll();
-
-            animation-range:
-                0 180px,
-                0 180px;
-        }
-
-        @keyframes titleCompact {
-
-            from {
-                font-size: 1.3rem;
-            }
-
-            to {
-                font-size: 1.2rem;
-            }
-        }
-
-
-        header p {
-            animation:
-                subtitleCompact linear both;
-
-            animation-timeline: scroll();
-            animation-range: 0 180px;
-        }
-
-        @keyframes subtitleCompact {
-
-            from {
-                opacity: 1;
-                max-height: 40px;
-                margin-top: var(--space-1em);
-                margin-bottom: var(--space-1em);
-            }
-
-            to {
-                opacity: 0;
-                max-height: 0;
-                margin-top: 0;
-                margin-bottom: 0;
-            }
-        }
-
-
-    /* ================= NAVIGATION ================= */
+    }
 
     nav {
-        position: sticky;
-        top: 66px;
-        z-index: 999;
-        width: 75%;
-        max-width: 780px;
-        margin: 0 auto var(--space-7px);
-        padding: var(--space-4px) var(--space-6px);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
+        top: 65px;
+        z-index: 900;
+        width: 88%;
+        margin: 0 auto;
+        padding: 1.5% 2.8% 2.2% 2.8%;
+
+        display: block;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
         gap: var(--space-3px);
-        border-radius: 11px;
-        box-sizing: border-box;
-        transform: none;
-        animation: none;
+
+        /* Scrolling navigation horizontally */
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+
+        border-radius: 20px;
+
+        /* fading left and right of navigation */
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
     }
 
-    nav h2 {
-        width: 100%;
-        flex-basis: 100%;
-        font-size: 0.64rem;
-        line-height: 1.02;
-        margin: 0 0 var(--space-2px);
-    }
 
     nav a {
-        font-size: 0.6rem;
-        line-height: 1.05;
-        padding: var(--space-3px) var(--space-5px);
+        padding: var(--space-5px) var(--space-8px);
+        font-size: 0.65rem;
+        line-height: 1.35;
         white-space: normal;
-        text-align: center;
     }
-
-
-    /* ================= MAIN ================= */
 
     main {
         width: 90%;
         max-width: 900px;
         margin: var(--space-21px) auto var(--space-40px);
         padding: var(--space-8px) var(--space-18px);
-        box-sizing: border-box;
     }
 
-    main p{
-        font-size: 0.9rem;
-
-    }
-
-
-    main h1 {
-        font-size: 1.6rem;
-    }
-
-    main h2 {
-        font-size: 1.2rem;
-    }
-
-    main h3 {
+    main p {
         font-size: 0.9rem;
     }
+
+    main h1 { font-size: 1.6rem; }
+    main h2 { font-size: 1.2rem; }
+    main h3 { font-size: 0.9rem; }
 
     main ul {
-        padding: 0;
         margin: 0;
+        padding: 0;
         list-style: none;
         font-size: 0.5rem;
     }
 
+    main > h4:first-child {
+        position: sticky;
+        top: 19%;
+        left: 0;
+        margin: var(--space-5px) 0;
+        padding: var(--space-5px) var(--space-5px);
+        font-size: 0.8rem;
+    }
+        
+    main > h4:first-child strong {
+        font-family: "Segoe UI Symbol", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+        
+
+    main > h4:nth-child(2) {
+        position: fixed;
+        bottom: 12%;
+        left: 88%;
+        margin: var(--space-5px) 0;
+        padding: var(--space-5px) var(--space-5px);
+    }
+
+    main > h4:nth-child(2) strong {
+        font-family: "Segoe UI Symbol", sans-serif;
+        font-size: 0.55rem;
+        font-weight: 600;
+        transform: scaleX(1.9);
+    }
+
+    main > h4 a {
+        display: flex;
+        width: 30px;
+        height: 30px;
+    }
+
     .home-main {
         width: 90%;
-        margin-left: auto;
-        margin-right: auto;
-        margin-top: auto;
-        margin-bottom: auto;
+        margin: auto;
         padding: 0;
         background: transparent;
         border: none;
@@ -1896,28 +1318,21 @@ footer p {
     }
 
     .home-main section {
-        margin-right: auto;
         margin-left: auto;
+        margin-right: auto;
         padding: var(--space-35px);
-
-        background-color: rgba(186, 149, 47, 0.066);
-
+        background: rgba(186, 149, 47, 0.066);
         border: 1px solid var(--accent-dark);
         border-radius: var(--radius-large);
         box-shadow: var(--shadow-medium);
-
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
     }
 
     .home-main h2 {
-        font-family: var(--font-heading);
-
-        font-size: 50px;
-
-        text-align: center;
-
         margin-top: 0;
+        font-size: 50px;
+        text-align: center;
     }
 
     .home-main h2::after {
@@ -1926,38 +1341,27 @@ footer p {
     }
 
     .home-main ul {
-        list-style: none;
-
-        margin: var(--space-16px);
-
         display: grid;
-
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        margin: var(--space-16px);
+        list-style: none;
     }
 
-    .home-main li {
-        margin: 0;
-    }
+    .home-main li { margin: 0; }
 
     .home-main li a {
-        margin-left: auto;    
-        margin-right: auto;
-
+        margin: auto;
         min-height: auto;
         padding: var(--space-16px) var(--space-20px);
-
-        background-color: var(--surface);
+        background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 50px;
         color: var(--text);
-    
         font-family: var(--font-heading);
-        font-size: 0.90rem;
+        font-size: 0.9rem;
         font-weight: 600;
-
         text-decoration: none;
         box-shadow: var(--shadow-small);
-
         transition:
             transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
             background-color 0.35s ease,
@@ -1969,112 +1373,66 @@ footer p {
         content: "";
         position: absolute;
         inset: 0;
-        background-color: var(--accent);
+        z-index: -1;
+        background: var(--accent);
         border-radius: 38px;
         transform: translateX(-100%);
         transition: transform 0.7s ease;
-        z-index: -1;
     }
 
     .home-main li a:hover {
         transform: translateY(-2px);
-        background-color: var(--soft-accent);
+        background: var(--soft-accent);
         border-color: var(--accent);
         box-shadow: 0 8px 20px rgba(184, 155, 94, 0.16);
     }
-
-
-    /* ================= ITALIC / EM PARAGRAPHS ================= */
 
     main em {
         margin: auto;
         font-size: 0.9rem;
     }
 
-
-/* =========================================================
-   HISTORY TIMELINE
-   ========================================================= */
-
-
-    /* Timeline area */
-
+    /* TIMELINE */
     #milestone ~ h3:not(#keytech ~ h3) {
         position: relative;
-
         margin: var(--space-25px) var(--space-15px) 0 var(--space-50px);
         padding: var(--space-15px) var(--space-35px);
-
-        background-color: var(--surface);
-
-        border-color: var(--accent);
+        background: var(--surface);
         border: 1px solid var(--border);
-
         border-radius: var(--radius-medium);
-
         box-shadow: var(--shadow-small);
-
         font-size: 1.2rem;
     }
 
-
-    /* Vertical timeline line */
-
     #milestone ~ h3:not(#keytech ~ h3)::before {
         content: "";
-
         position: absolute;
-
         left: -25px;
-        top: 0px;
+        top: 0;
         bottom: -43px;
-
-        height: auto;
         width: 2px;
-
-        background-color: var(--accent);
+        background: var(--accent);
         opacity: 0.65;
     }
 
-
-    /* Timeline dot */
-
     #milestone ~ h3:not(#keytech ~ h3)::after {
         content: "";
-
         position: absolute;
-
         left: -35px;
         top: 22px;
-
         width: 14px;
         height: 14px;
-
-        background-color: var(--accent);
-
+        background: var(--accent);
         border: 4px solid var(--surface);
         border-radius: 50%;
-
-        box-shadow:
-            0 0 0 2px var(--accent);
+        box-shadow: 0 0 0 2px var(--accent);
     }
 
-
-    /* First timeline event */
-
-    #milestone + h3::before {
-        top: 25px;
-    }
-
-
-    /* Last timeline event */
+    #milestone + h3::before { top: 25px; }
 
     #milestone ~ h3:not(#keytech ~ h3):has(+ p + em + h2)::before {
         bottom: 0;
     }
-
-
-    /* Description under each event */
 
     #milestone ~ h3:not(#keytech ~ h3) + p {
         margin: 0 0 0 var(--space-30px);
@@ -2082,63 +1440,35 @@ footer p {
         font-size: 0.9rem;
     }
 
-
-    /* "Why it mattered" text */
-
     #milestone ~ h3:not(#keytech ~ h3) + p + em {
         display: block;
-
-        font-size: 1rem;
         margin: var(--space-20px) var(--space-50px);
-
         color: var(--text-muted);
+        font-size: 1rem;
     }
 
-
-    /* Source lists */
-
-    #milestone ~ h3:not(#keytech ~ h3) ~ ul {
-        margin: 0;
-    }
-
-
-    /* Source text */
+    #milestone ~ h3:not(#keytech ~ h3) ~ ul { margin: 0; }
 
     #milestone ~ h3:not(#keytech ~ h3) ~ em {
-        font-size: 0.9rem;
         color: var(--text-muted);
+        font-size: 0.9rem;
     }
 
-
-    /* Space before the Key Technologies section */
-
-    #keytech {
-        margin-top: var(--space-60px);
-    }
-
-
-    /*=======================================
-    3 Key TECHNOLOGIES - LANDSCAPE MOBILE
-    =======================================*/
+    #keytech { margin-top: var(--space-60px); }
 
     #keytech ~ h3 {
-
         display: block;
         width: auto;
         margin: var(--space-20px) var(--space-15px) var(--space-12px);
         padding: var(--space-22px) var(--space-20px);
-        box-sizing: border-box;
-
-        background-color: var(--surface);
+        background: var(--surface);
         border: 1px solid var(--border);
         border-top: 3px solid var(--accent);
         border-radius: 20px;
         box-shadow: var(--shadow-small);
-
         font-size: 1.2rem;
         font-weight: 600;
         text-align: center;
-
         transition:
             transform 0.25s ease,
             background-color 0.25s ease,
@@ -2146,50 +1476,37 @@ footer p {
             box-shadow 0.25s ease;
     }
 
-
-    /* Technology descriptions */
-
     #keytech ~ h3 + p {
-
         display: block;
         width: 100%;
         margin: 0 0 var(--space-25px);
         padding: 0 var(--space-20px);
-        box-sizing: border-box;
-
         font-size: 0.9rem;
     }
 
     #keytech ~ h3 + p + em {
         display: block;
         width: auto;
-        margin: 0 var(--space-15px) 0;
+        margin: 0 var(--space-15px);
         padding: 0;
-        box-sizing: border-box;
         font-size: 0.9rem;
     }
 
-    /* ================= FOOTER ================= */
-
     footer {
-        position: sticky;
         bottom: 10px;
-        z-index: 998;
         width: 87%;
         max-width: 850px;
         margin: var(--space-7px) auto var(--space-4px);
         padding: var(--space-5px) var(--space-10px);
         border-radius: 20px;
-        box-sizing: border-box;
     }
 
     footer p {
+        margin: var(--space-1px) 0;
         font-size: 0.55rem;
         line-height: 1.08;
-        margin: var(--space-1px) 0;
     }
 
-    /* Prevent source links from fading in landscape */
     #milestone ~ h3:not(#keytech ~ h3) + p + em,
     #milestone ~ h3:not(#keytech ~ h3) ~ em,
     #keytech ~ h3 + p + em {
@@ -2199,28 +1516,10 @@ footer p {
         transform: none;
         filter: none;
     }
-
-    /* ================= HOME / BACK TO TOP ================= */
-
-    main > h4 {
-        font-size: 0.64rem;
-        padding: var(--space-5px) var(--space-10px);
-        margin: var(--space-8px) 0;
-    }
-
-    main > h4 a {
-        font-size: 0.8rem;
-        padding: var(--space-3px) var(--space-6px);
-    }
-
 }
 
-/* =====================================
-    TABLET SCREENS Portrait
-   ===================================== */
-
+/* TABLET PORTRAIT */
 @media (min-width: 768px) and (max-width: 1376px) and (orientation: portrait) {
-
     html {
         width: 100%;
         max-width: 100%;
@@ -2235,177 +1534,69 @@ footer p {
         overflow-x: clip;
     }
 
-    /* HEADER */
-
     header {
-
-        position: sticky;
         top: 20px;
-        z-index: 1000;
         width: 82%;
         margin: auto;
-        box-sizing: border-box;
-        transform: none;
         border-radius: 60px;
-
-        transition:
-            padding 0.45s ease,
-            border-radius 0.45s ease,
-            background-color 0.45s ease,
-            box-shadow 0.45s ease;
+        animation: headerCompact linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 180px;
     }
 
-        header {
-            animation: headerCompact linear both;
-            animation-timeline: scroll(root);
-            animation-range: 0 180px;
-        }
-
-        @keyframes headerCompact {
-
-            from {
-                padding: var(--space-20px) var(--space-12px);
-            }
-
-            to {
-                padding: var(--space-20px) var(--space-12px);
-            }
-        }
+    @keyframes headerCompact {
+        from, to { padding: var(--space-20px) var(--space-12px); }
+    }
 
     header h1 {
         font-size: 1.4rem;
         line-height: 1.2;
-
-        transition:
-            font-size 0.45s ease,
-            transform 0.45s ease;
+        animation: titleScroll linear both, titleCompact linear both;
+        animation-timeline: scroll(root), scroll(root);
+        animation-range: 0 180px, 0 180px;
     }
 
-        header h1 {
-            animation:
-                titleScroll linear both,
-                titleCompact linear both;
-            animation-timeline:
-                scroll(root),
-                scroll(root);
-            animation-range:
-                0 180px,
-                0 180px;
-        }
-
-        @keyframes titleCompact {
-
-            from {
-                font-size: 2.8rem;
-            }
-
-            to {
-                font-size: 2.8rem;
-            }
-        }
+    @keyframes titleCompact {
+        from, to { font-size: 2.8rem; }
+    }
 
     header p {
-        font-size: .9rem;
-        line-height: 1.4;
         margin: auto;
-    }
-
-    header p {
+        font-size: 0.9rem;
+        line-height: 1.4;
         animation: subtitleCompact linear both;
         animation-timeline: scroll(root);
         animation-range: 0 100px;
-}
-
-        @keyframes subtitleCompact {
-
-            from {
-                opacity: 1;
-                max-height: 30px;
-                margin-top: var(--space-1em);
-                margin-bottom: var(--space-1em);
-            }
-
-            to {
-                opacity: 0;
-                max-height: 0;
-                margin-top: 0;
-                margin-bottom: 0;
-            }
-        }
-
-
-    /* NAVIGATION */
+    }
 
     nav {
-
-        position: sticky;
-        top: 190px;
+        top: 200px;
         z-index: 900;
         width: 90%;
         margin: 0 auto var(--space-12px);
         padding: var(--space-6px) var(--space-5px);
-        display: flex;
-        justify-content: center;
-        align-items: center;
         flex-wrap: wrap;
         gap: var(--space-3px);
-        box-sizing: border-box;
-        transform: none;
-        border-radius: 25px;
-
-        transition:
-            padding 0.45s ease,
-            border-radius 0.45s ease,
-            background-color 0.45s ease,
-            box-shadow 0.45s ease;
     }
 
-    nav h2 {
-
-        width: 100%;
-        flex-basis: 100%;
-        font-size: .82rem;
-        line-height: 1.2;
-        margin: 0 0 var(--space-3px);
-
-        transition:
-            font-size 0.45s ease,
-            transform 0.45s ease;
-    }
-
-    nav a {
-
-        margin: 0;
+    nav > a {
         padding: var(--space-10px);
         font-size: 0.9rem;
         line-height: 1.15;
         white-space: normal;
-        text-align: center;
-
-        transition:
-            padding 0.45s ease,
-            font-size 0.45s ease,
-            transform 0.45s ease;
     }
-
-
-    /* MAIN */
 
     main {
         width: 92%;
         max-width: 1200px;
         min-width: 0;
-
         margin: var(--space-40px) auto;
-
         padding: var(--space-25px);
-        box-sizing: border-box;
     }
 
     main > h1 {
         font-size: 2.5rem;
         line-height: 1.2;
-        text-align: center;
     }
 
     h2 {
@@ -2422,111 +1613,89 @@ footer p {
         line-height: 1.4;
     }
 
-    p, em:not(header em):not(footer *) {
+    p,
+    em:not(header em):not(footer *) {
         margin-left: var(--space-15px);
         margin-right: var(--space-15px);
         font-size: 1.1rem;
         line-height: 1.65;
     }
 
-
     ul {
+        margin: 0 var(--space-15px) var(--space-6px) 0;
+        padding: 0;
+        font-size: 0.7rem;
         list-style: none;
-        padding-left: 0px;
-        padding-right: 0px;
-        margin-left: 0px;
-        margin-right: var(--space-15px);
-        font-size: .7rem;
-        margin-bottom: var(--space-6px);
     }
 
-    h4 {
-        font-size: 0.9rem;
+    main > h4:first-child {
+        position: sticky;
+        top: 15%;
+        margin: 0;
+        padding: 0;
+    }
+        
+    main > h4:first-child strong {
+        font-family: "Segoe UI Symbol", sans-serif;
+        font-weight: 600;
+    }
+        
+
+    main > h4:nth-child(2) {
+        position: fixed;
+        bottom: 9%;
+        left: 48%;
+        margin: 0;
+        padding: 0;
     }
 
-/*=========================================================
-   HISTORY TIMELINE
-   ========================================================= */
+    main > h4:nth-child(2) strong {
+        font-family: "Segoe UI Symbol", sans-serif;
+        font-weight: 600;
+        transform: scaleX(1.9);
+    }
 
-
-    /* Timeline area */
-
+    /* TIMELINE */
     #milestone ~ h3:not(#keytech ~ h3) {
         position: relative;
-
         margin: var(--space-25px) var(--space-15px) 0 var(--space-50px);
         padding: var(--space-20px) var(--space-35px);
-
-        background-color: var(--surface);
-
-        border-color: var(--accent);
+        background: var(--surface);
         border: 1px solid var(--border);
-
         border-radius: var(--radius-medium);
-
         box-shadow: var(--shadow-small);
-
         font-size: 1.4rem;
     }
 
-
-    /* Vertical timeline line */
-
     #milestone ~ h3:not(#keytech ~ h3)::before {
         content: "";
-
         position: absolute;
-
         left: -25px;
-        top: 0px;
+        top: 0;
         bottom: -43px;
-
-        height: auto;
         width: 2px;
-
-        background-color: var(--accent);
+        background: var(--accent);
         opacity: 0.65;
     }
 
-
-    /* Timeline dot */
-
     #milestone ~ h3:not(#keytech ~ h3)::after {
         content: "";
-
         position: absolute;
-
         left: -35px;
         top: 25px;
-
         width: 14px;
         height: 14px;
-
-        background-color: var(--accent);
-
+        background: var(--accent);
         border: 4px solid var(--surface);
         border-radius: 50%;
-
-        box-shadow:
-            0 0 0 2px var(--accent);
+        box-shadow: 0 0 0 2px var(--accent);
     }
 
-
-    /* First timeline event */
-
-    #milestone + h3::before {
-        top: 25px;
-    }
-
-
-    /* Last timeline event */
+    #milestone + h3::before { top: 25px; }
 
     #milestone ~ h3:not(#keytech ~ h3):has(+ p + em + h2)::before {
         bottom: 0;
     }
-
-
-    /* Description under each event */
 
     #milestone ~ h3:not(#keytech ~ h3) + p {
         margin: 0 0 0 var(--space-30px);
@@ -2534,64 +1703,38 @@ footer p {
         font-size: 1.1rem;
     }
 
-
-    /* "Why it mattered" text */
-
     #milestone ~ h3:not(#keytech ~ h3) + p + em {
         display: block;
-
-        font-size: 1rem;
         margin: var(--space-20px) var(--space-50px);
-
         color: var(--text-muted);
+        font-size: 1rem;
     }
-
-
-    /* Source lists */
 
     #milestone ~ h3:not(#keytech ~ h3) ~ ul {
         margin-left: var(--space-30px);
     }
 
-
-    /* Source text */
-
     #milestone ~ h3:not(#keytech ~ h3) ~ em {
-        font-size: 0.9rem;
         margin-left: var(--space-30px);
         color: var(--text-muted);
+        font-size: 0.9rem;
     }
 
-
-    /* Space before the Key Technologies section */
-
-    #keytech {
-        margin-top: var(--space-60px);
-    }
-
-
-/* =========================================================
-   3 KEY TECHNOLOGIES — Horizontal specific for mobile
-   ========================================================= */
+    #keytech { margin-top: var(--space-60px); }
 
     #keytech ~ h3 {
-
         display: block;
         width: auto;
         margin: var(--space-20px) var(--space-15px) var(--space-12px);
         padding: var(--space-22px) var(--space-20px);
-        box-sizing: border-box;
-
-        background-color: var(--surface);
+        background: var(--surface);
         border: 1px solid var(--border);
         border-top: 3px solid var(--accent);
         border-radius: 20px;
         box-shadow: var(--shadow-small);
-
         font-size: 1.4rem;
         font-weight: 600;
         text-align: center;
-
         transition:
             transform 0.25s ease,
             background-color 0.25s ease,
@@ -2599,31 +1742,21 @@ footer p {
             box-shadow 0.25s ease;
     }
 
-
-    /* Technology descriptions */
-
     #keytech ~ h3 + p {
-
         display: block;
         width: 100%;
         margin: 0 0 var(--space-25px);
         padding: 0 var(--space-20px);
-        box-sizing: border-box;
-
         font-size: 1.1rem;
     }
 
     #keytech ~ h3 + p + em {
         display: block;
         width: auto;
-        margin: 0 var(--space-15px) 0;
+        margin: 0 var(--space-15px);
         padding: 0;
-        box-sizing: border-box;
         font-size: 1rem;
     }
-
-
-    /* SECTIONS */
 
     section {
         margin: var(--space-20px) 0;
@@ -2635,90 +1768,65 @@ footer p {
         padding: var(--space-14px);
     }
 
-    .highlight {
-        padding: var(--space-12px);
+    .highlight { padding: var(--space-12px); }
+
+    /* HOME PAGE */
+    .home-main {
+        width: 92%;
+        max-width: 1200px;
+        min-width: 0;
+        margin: var(--space-40px) auto;
+        padding: var(--space-25px);
     }
 
-
-    /* ================= WEEKLY WORK ================= */
-
-.home-main {
-    width: 92%;
-    max-width: 1200px;
-    min-width: 0;
-
-    margin: var(--space-40px) auto var(--space-40px);
-    padding: var(--space-25px);
-
-    box-sizing: border-box;
-}
-
     .home-main section {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        margin: var(--space-25px) 0;
+        padding: var(--space-24px);
+    }
 
-    margin: var(--space-25px) 0;
-    padding: var(--space-24px);
-}
+    .home-main section h2 {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: var(--space-16px);
+        font-size: 2.5rem;
+    }
 
-.home-main section h2 {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
+    .home-main section h2::after {
+        width: 60%;
+        margin: var(--space-12px) auto;
+    }
 
-    margin: 0 auto;
-    font-size: 2.5rem;
-    padding: var(--space-16px);
-}
+    .home-main section ul {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-.home-main section h2::after {
-    width: 60%;
-    margin-top: var(--space-12px);
-    margin-bottom: var(--space-12px);
-}
+    .home-main section li {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0 0 var(--space-14px);
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-.home-main section ul {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-.home-main section li {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
-    margin: 0 0 var(--space-14px);
-    padding: 0;
-    box-sizing: border-box;
-}
-
-.home-main section li a {
-    display: grid;
-
-    font-size: 1.1rem;
-
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
-    box-sizing: border-box;
-
-    margin-left: 0;
-    margin-right: auto;
-    margin-top: auto;
-    margin-bottom: auto;
-
-    padding: var(--space-16px) var(--space-20px);
-
-    overflow-wrap: anywhere;
-}
-
-
-    /* TABLES */
+    .home-main section li a {
+        display: grid;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: auto 0;
+        padding: var(--space-16px) var(--space-20px);
+        font-size: 1.1rem;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
 
     table {
         display: block;
@@ -2730,84 +1838,25 @@ footer p {
     th,
     td {
         padding: var(--space-8px) var(--space-10px);
-        font-size: .78rem;
+        font-size: 0.78rem;
     }
-
-    pre {
-        max-width: 100%;
-        overflow-x: auto;
-    }
-
-    code {
-        overflow-wrap: anywhere;
-    }
-
-
-    /* FOOTER */
 
     footer {
-        position: sticky;
         bottom: 20px;
-        z-index: 900;
         width: 85%;
         margin: var(--space-18px) auto var(--space-8px);
         padding: var(--space-8px) var(--space-10px);
-        box-sizing: border-box;
-        transform: none;
         animation: none;
         border-radius: 35px;
     }
 
     footer p {
         margin: var(--space-2px) 0;
-        font-size: .85rem;
+        font-size: 0.85rem;
         line-height: 1.35;
         animation: none;
     }
 
-    /* -----------------------------------------
-       Desktop content scroll animation
-       ----------------------------------------- */
-
-    @supports (animation-timeline: view()) {
-
-        main :is(a, p, h2, h3, ul, li):not(nav *),
-        main :is(em):not(footer *) {
-
-            animation:
-                contentScroll linear both;
-
-            animation-timeline: view();
-
-            animation-range:
-                entry 0% exit 100%;
-        }
-
-        @keyframes contentScroll {
-
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            25% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            75% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-        }
-    }
-
-    /* Prevent source links from fading in landscape */
     #milestone ~ h3:not(#keytech ~ h3) + p + em,
     #milestone ~ h3:not(#keytech ~ h3) ~ em,
     #keytech ~ h3 + p + em {
@@ -2817,80 +1866,70 @@ footer p {
         transform: none;
         filter: none;
     }
-
 }
 
-/* =========================================================
-   TABLET SCREENS — LANDSCAPE
-   Use desktop layout
-   ========================================================= */
-
-@media (min-width: 768px) and (max-width: 1376px) and (orientation: landscape) {
+/* TABLET LANDSCAPE */
+@media (min-width: 1024px) and (max-width: 1376px) and (orientation: landscape) {
     .home-main {
         width: 100%;
         max-width: none;
         margin-left: auto;
         margin-right: auto;
     }
+
+    main > h4:first-child {
+        position: sticky;
+        top: 10%;
+        margin: 0;
+        padding: 0;
+    }
+        
+    main > h4:first-child strong {
+        font-family: "Segoe UI Symbol", sans-serif;
+        font-weight: 600;
+    }
+        
+
+    main > h4:nth-child(2) {
+        position: fixed;
+        bottom: 8%;
+        left: 48%;
+        margin: 0;
+        padding: 0;
+    }
+
+    main > h4:nth-child(2) strong {
+        font-family: "Segoe UI Symbol", sans-serif;
+        font-weight: 600;
+        transform: scaleX(1.9);
+    }
+
 }
 
-/* =========================================================
-   DARK MODE
-   ========================================================= */
-
+/* DARK MODE */
 @media (prefers-color-scheme: dark) {
-
     :root {
         --background: #181716;
         --surface: #242220;
-
         --text: #f3f0ed;
         --text-muted: #b8b2ae;
-
         --accent: #c5a968;
         --accent-dark: #d6bc7a;
-
         --border: #3a3633;
-
         --soft-accent: #302729;
         --soft-code: #302d2a;
-
-        --shadow-small:
-            0 4px 14px rgba(0, 0, 0, 0.25);
-
-        --shadow-medium:
-            0 8px 24px rgba(0, 0, 0, 0.35);
-
-        /* Dark background shapes */
+        --shadow-small: 0 4px 14px rgba(0, 0, 0, 0.25);
+        --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.35);
         --background-shape-1: #4b402d;
         --background-shape-2: #665638;
     }
 
-
-    nav a:hover {
+    nav > a:hover {
+        transform: translateY(-2px);
         color: #5f4512;
         background: var(--accent);
         border-color: #967b43;
-
-        transform: translateY(-2px);
-
-        box-shadow:
-            0 9px 20px rgba(169, 140, 79, 0.25);
+        box-shadow: 0 9px 20px rgba(169, 140, 79, 0.25);
     }
 
-
-    h4:hover {
-        color: #5f4512;
-        background: #cfb071;
-        border-color: #967b43;
-
-        transform: translateY(-2px);
-
-        box-shadow:
-            0 6px 20px rgba(169, 140, 79, 0.25);
-    }
-
-    h4:hover a {
-        color: #5f4512;
-    }
 }

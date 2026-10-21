@@ -1,74 +1,35 @@
 // ======================================================
 // QUESTIONS
 // ======================================================
-const questions = [
-  {
-    question: "What is the smallest country in the world?",
-    choices: ["Vatican City", "Lebanon", "Cyprus", "Monaco"],
-    answer: 0,
-    explanation: "Vatican City is the smallest country in the world, both in terms of area and population."
-  },
-  {
-    question: "What is the largest country in the world?",
-    choices: ["Canada", "United States", "Russia", "China"],
-    answer: 2,
-    explanation: "Russia is the largest country in the world by land area."
-  },
-  {
-    question: "What is the most difficult Engineering Major?",
-    choices: ["Computer Engineering", "Mechanical Engineering", "Aerospace Engineering", "Chemical Engineering"],
-    answer: 3,
-    explanation: "Chemical Engineering is often considered the most difficult engineering major due to its complex subject matter and rigorous coursework."
-  },
-  {
-    question: "What does CSS stand for?",
-    choices: ["Cascading Style Sheets", "Computer Style Sheets", "Creative Style Sheets", "Colorful Style Sheets"],
-    answer: 0,
-    explanation: "CSS stands for Cascading Style Sheets. The word CASCADING refers to the specific rules browsers use to determine which style takes precedence when multiple conflicting rules apply to the same element, and STYLE SHEETS refers to the fact that CSS is a separate file that contains style rules for HTML elements."
-  },
-  {
-    question: "What is the default rendering behavior of elements marked with the hidden attribute if a custom CSS stylesheet applies display: block; to that same element?",
-    choices: ["It remains hidden", "It becomes visible", "It inherits the display property", "It is removed from the DOM"],
-    answer: 1,
-    explanation: "Elements marked with the hidden attribute are hidden by default. However, if a custom CSS stylesheet applies display: block; to that same element, it will become visible."
-  },
-  {
-    question: "Which CSS property is best suited to blur the area behind an element (such as a glassmorphism overlay) without affecting the content inside the element itself?",
-    choices: ["filter: blur()", "backdrop-filter: blur()", "background-blur()", "opacity()"],
-    answer: 1,
-    explanation: "The backdrop-filter property is best suited to blur the area behind an element without affecting the content inside the element itself."
-  },
-  {
-    question: "Which character or symbol is used to select an element with a specific class name in CSS?",
-    choices: ["#", "+", ">", "."],
-    answer: 3,
-    explanation: "The dot (.) character is used to select an element with a specific class name in CSS."
-  },
-  {
-    question: "What does 'let' refer to in JavaScript?",
-    choices: ["A keyword for declaring global variables", "A keyword for declaring block-scoped variables", "A keyword for declaring constants", "A keyword for declaring functions"],
-    answer: 1,
-    explanation: "The 'let' keyword is used to declare block-scoped variables in JavaScript."
-  },
-  {
-    question: "What is the default return value of a function if no explicit return statement is specified?",
-    choices: ["undefined", "null", "0", "false"],
-    answer: 0,
-    explanation: "If no explicit return statement is specified, a function will return undefined by default."
-  },
-  {
-    question: "Which of the following best describes the integer 0?",
-    choices: ["A positive number", "A negative number", "Neither positive nor negative", "A prime number"],
-    answer: 2,
-    explanation: "The integer 0 is neither positive nor negative."
+let total = 0;        // how many questions (from the server) 
+const cache = {};     // cache[i] = a fetched question object
+
+async function getQuestion(i) {
+if (cache[i]) {
+  return cache[i];
+}
+ try {
+  const response = await fetch(`/api/question/${i}`); 
+    // relative URL -> works locally AND on Render
+  
+    if (!response.ok) {
+   // 404/500 won't throw on their own
+   throw new Error("HTTP " + response.status);
   }
-];
+  const data = await response.json(); // parse the JSON (also async)
+  cache[i] = data;
+  return data;
+ }
+ catch (error) {
+  console.log("Could not load question:", error.message); 
+ }
+}
 
 // ======================================================
 // APPLICATION STATE
 // ======================================================
 let currentQuestion = 0;
-const userAnswers = new Array(questions.length);
+const userAnswers = [];  // the length isn't known until you fetch the count 
 
 // ======================================================
 // SAVE AN ANSWER
@@ -82,7 +43,7 @@ function saveAnswer(choiceIndex) {
 // ======================================================
 function goNext() {
   nextQuestion = currentQuestion + 1;
-  if (nextQuestion < questions.length) {
+  if (nextQuestion < total) {
     currentQuestion = nextQuestion;
     renderQuestion();
   }
@@ -103,8 +64,8 @@ function goFirst() {
   }
 }
 function goLast() {
-  if (currentQuestion < questions.length - 1) {
-    currentQuestion = questions.length - 1;
+  if (currentQuestion < total - 1) {
+    currentQuestion = total - 1;
     renderQuestion();
   }
 }
@@ -112,10 +73,11 @@ function goLast() {
 // ======================================================
 // CALCULATE SCORE
 // ======================================================
-function calculateScore() {
+async function calculateScore() {
   let score = 0;
-  for (let i = 0; i < questions.length; i++) {
-    if (userAnswers[i] === questions[i].answer) {
+  for (let i = 0; i < total; i++) {
+    const question = await getQuestion(i);
+    if (userAnswers[i] === question.answer) {
       score++;
     }
   }
@@ -126,7 +88,7 @@ function calculateScore() {
 // CALCULATE PERCENTAGE
 // ======================================================
 function calculatePercentage(score) {
-  return (score / questions.length) * 100;
+  return (score / total) * 100;
 }
 
 // ======================================================
@@ -135,9 +97,9 @@ function calculatePercentage(score) {
 function getPerformanceMessage(percentage) {
   if (percentage >= 80) {
     return "Excellent";
-  } else if (percentage >= 60 && percentage <= 79) {
+  } else if (percentage >= 60 && percentage < 80) {
     return "Good";
-  } else if (percentage >= 50 && percentage <= 59) {
+  } else if (percentage >= 50 && percentage < 60) {
     return "Pass";
   } else {
     return "Needs Improvement";
@@ -148,13 +110,13 @@ function getPerformanceMessage(percentage) {
 // BUILD CORRECTION
 // ======================================================
 
-function buildCorrection() {
+async function buildCorrection() {
 
     let correction = "";
 
-    for (let i = 0; i < questions.length; i++) {
+    for (let i = 0; i < total; i++) {
 
-        let question = questions[i];
+        let question = await getQuestion(i);
 
         let userAnswer = userAnswers[i];
 
@@ -205,22 +167,23 @@ function buildCorrection() {
 // ======================================================
 // SUBMIT QUIZ
 // ======================================================
-function submitQuiz() {
-  const score = calculateScore();
+async function submitQuiz() {
+  const score = await calculateScore();
   const percentage = calculatePercentage(score);
   const message = getPerformanceMessage(percentage);
-  const correction = buildCorrection();
+  const correction = await buildCorrection();
   showResults(score, percentage, message, correction);
 }
 
-function renderQuestion() {
-  const q = questions[currentQuestion];
+async function renderQuestion() {
+
+  const q = await getQuestion(currentQuestion);
 
   // --------------------------------------------------
   // QUESTION NUMBER
   // --------------------------------------------------
   document.getElementById("progress").textContent =
-    `Question ${currentQuestion + 1} of ${questions.length}`;
+    `Question ${currentQuestion + 1} of ${total}`;
 
   // --------------------------------------------------
   // QUESTION
@@ -260,9 +223,9 @@ function renderQuestion() {
   document.getElementById("firstBtn").disabled = currentQuestion === 0;
   document.getElementById("previousBtn").disabled = currentQuestion === 0;
   document.getElementById("nextBtn").disabled =
-    currentQuestion === questions.length - 1;
+    currentQuestion === total - 1;
   document.getElementById("lastBtn").disabled =
-    currentQuestion === questions.length - 1;
+    currentQuestion === total - 1;
 }
 
 // ======================================================
@@ -272,7 +235,7 @@ function showResults(score, percentage, message, correction) {
   document.getElementById("quizPanel").style.display = "none";
   document.getElementById("resultsPanel").style.display = "block";
   document.getElementById("scoreText").textContent =
-    `Score: ${score} / ${questions.length}`;
+    `Score: ${score} / ${total}`;
   document.getElementById("percentageText").textContent =
     `Percentage: ${percentage}%`;
   document.getElementById("performanceText").textContent = message;
@@ -282,5 +245,25 @@ function showResults(score, percentage, message, correction) {
 // ======================================================
 // START APPLICATION
 // ======================================================
-renderQuestion();
+async function init() { 
 
+try {
+    const msgCount = await fetch("/api/questions/count");
+
+    if (!msgCount.ok) {
+      throw new Error("HTTP " + msgCount.status);
+    }
+    const msgCountData = await msgCount.json();
+    total = msgCountData.count;
+
+      if (total > 0) {
+        await renderQuestion();
+      }
+  }
+  catch(error) {
+    console.log("Could not count questions " + error.message);
+  }
+
+}
+
+init();

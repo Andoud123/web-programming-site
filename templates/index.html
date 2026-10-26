@@ -2,23 +2,36 @@
 
 {% block title %}My 1st WEB - Home Page{% endblock %}
 
-<body>
-
-    {% block main %}
-        <main class="home-main">
+{% block main %}
+    <main class="home-main">
         <section>
             <h2>Weekly Work</h2>
+
+            <h3>History</h3>
             <ul>
-                {% for item in weekly_work %}
-                    <li><a href="{{ item.url }}">Week {{ item.week }} — {{ item.title }}</a></li>
-                {% else %}
-                    <li>Week 1 — live site launched.</li>
-                {% endfor %}
+                <li><a href="/internet-history">Week 2 - History of the Internet</a></li>
+                <li><a href="/web-history">Week 2 - History of the Web</a></li>
+                <li><a href="/internet-history-ai">Week 2 - History of the Internet (AI)</a></li>
+                <li><a href="/web-history-ai">Week 2 - History of the Web (AI)</a></li>
+            </ul>
+
+            <h3>HTML Portfolio</h3>
+            <ul>
+                <li><a href="/nocss-index">Week 3 - NO CSS - WEB PORTFOLIO</a></li>
+            </ul>
+
+            <h3>Forms</h3>
+            <ul>
+                <li><a href="/submit-profile">Week 4 - Engineering Student Profile Form (HTML)</a></li>
+                <li><a href="/submit-profile-js">Week 6 - Profile Form with PREVIEW (JS)</a></li>
+                <li><a href="/profile-validated">Week 8 - Profile Form with VALIDATION (Python)</a></li>
+            </ul>
+
+            <h3>Quiz Applications</h3>
+            <ul>
+                <li><a href="/quiz">Week 5 - Quiz Application</a></li>
+                <li><a href="/live-quiz">Week 7 - Live Quiz with Fetch</a></li>
             </ul>
         </section>
-        </main>
-    {% endblock %}
-       
-</body>
-
-</html>
+    </main>
+{% endblock %}

@@ -868,3 +868,15 @@ main {
         transition-duration:.01ms !important;
     }
 }
+
+/* Form validation error messages */
+.error {
+    color: #c62828;
+    background-color: var(--form-background);
+    border: 1px solid #c62828;
+    padding: 6px 10px;
+    margin: 6px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: inline-block;
+}

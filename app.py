@@ -37,6 +37,7 @@ Example inside profile.html (which extends your base.html):
 """
 
 from flask import Flask, render_template, request
+from validators import validate_profile  # for profile-form-validated
 
 app = Flask(__name__)
 
@@ -47,23 +48,7 @@ init_quiz(app)
 @app.route("/")
 def home():
     """Serve the portfolio home page."""
-    weekly_work = [
-        {"week": 2, "title": "History of the Internet", "url": "/internet-history"},
-        {"week": 2, "title": "History of the Web", "url": "/web-history"},
-        {"week": 2, "title": "History of the Internet (AI)", "url": "/internet-history-ai"},
-        {"week": 2, "title": "History of the Web (AI)", "url": "/web-history-ai"},
-
-        {"week": 3, "title": "NO CSS - WEB PORTFOLIO", "url": "/nocss-index"},
-
-        {"week": 4, "title": "Engineering Student Profile (HTML)", "url": "/submit-profile"},
-
-        {"week": 5, "title": "Quiz Application", "url": "/quiz"},
-
-        {"week": 6, "title": "Engineering Student Profile (JS)", "url": "/submit-profile-js"},
-
-        {"week": 7, "title": "Live Quiz with Fetch", "url": "/live-quiz"}, 
-    ]
-    return render_template("index.html", weekly_work=weekly_work)
+    return render_template("index.html")
 
 
 @app.route("/nocss-index")
@@ -78,7 +63,8 @@ def nocss_index():
 
     ]
 
-    return render_template("nocss-index.html", weekly_work=weekly_work)
+    return render_template("NO CSS/nocss-index.html", weekly_work=weekly_work)
+
 
 @app.route("/internet-history")
 def internet_history():
@@ -102,27 +88,27 @@ def web_history_ai():
 
 @app.route("/nocss-internet-history")
 def nocss_internet_history():
-    return render_template("nocss-internet-history.html")
+    return render_template("NO CSS/nocss-internet-history.html")
 
 
 @app.route("/nocss-web-history")
 def nocss_web_history():
-    return render_template("nocss-web-history.html")
+    return render_template("NO CSS/nocss-web-history.html")
 
 
 @app.route("/nocss-internet-history-ai")
 def nocss_internet_history_ai():
-    return render_template("nocss-internet-history-ai.html")
+    return render_template("NO CSS/nocss-internet-history-ai.html")
 
 
 @app.route("/nocss-web-history-ai")
 def nocss_web_history_ai():
-    return render_template("nocss-web-history-ai.html")
+    return render_template("NO CSS/nocss-web-history-ai.html")
 
 
 @app.route("/nocss-profile-form")
 def nocss_profile_form():
-    return render_template("nocss-profile-form.html")
+    return render_template("NO CSS/nocss-profile-form.html")
 
 
 @app.route("/quiz")
@@ -183,6 +169,29 @@ def nocss_submit_profile():
 
     return render_template("nocss-profile-form.html")
 
+@app.route("/profile-validated", methods=["GET", "POST"])
+def profile_validated():
+  if request.method == "POST":
+    errors, cleaned = validate_profile(request.form)
+    if errors:
+      # something's wrong -> re-show the FORM with errors + what was typed
+      return render_template(
+        "profile-form-validated.html",
+        errors=errors,
+        data=request.form,
+        sel_skills=request.form.getlist("skills"),
+        sel_software=request.form.getlist("software"),
+      )
+    # all good -> show the profile
+    return render_template("profile.html", data=cleaned,
+               skills=cleaned.get("skills", []),
+               software=cleaned.get("software", []))
+  # first visit (GET): empty form
+  return render_template("profile-form-validated.html",
+             errors={}, 
+             data={}, 
+             sel_skills=[], 
+             sel_software=[])
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -5,7 +5,7 @@
 {% block head %}
     <link rel="stylesheet" 
         href="{{ url_for('static', filename='form_style.css') }}"/>
-    <script src="{{ url_for('static', filename='form.js') }}" defer></script>
+        <script src="{{ url_for('static', filename='form.js') }}" defer></script>
 {% endblock %}
 
 <body>
@@ -36,7 +36,7 @@
                 <legend id="personal">1. Personal Information</legend>
             
                 <label for="student_id">*Student ID:</label>
-                <input type="number" id="student_id" name="student_id" placeholder="202400000" pattern="^?[0-9]{9}$" required>
+                <input type="text" id="student_id" name="student_id" placeholder="202400000" pattern="^?[0-9]{9}$" required>
 
                 <label for="fullname">*Full Name:</label>
                 <input type="text" id="fullname" name="fullname" placeholder="First name and Last name" required><br><br>
@@ -71,13 +71,13 @@
                         <option value="Civil Engineering">
                         <option value="Agricultural Engineering">
                         </option>
-                    </datalist><br><br>
+                    </datalist>
             
                 <label for="gpa">*Current GPA / 100:</label>
                 <input type="number" id="gpa" name="gpa" placeholder="85.50" min="40" max="100" step="0.01" required><br><br>
 
                 <label for="cred_nb">*Credits Completed:</label>
-                <input type="number" id="cred_nb" name="credits" placeholder="3" min="0" max="148" required>
+                <input type="number" id="cred_nb" name="cred_nb" placeholder="3" min="0" max="148" required>
             </fieldset>
 
             <fieldset>
@@ -93,7 +93,7 @@
                     <label for="fall">Fall</label><br><br>
 
                 <label for="grad">Expected Graduation Month & Year:</label>
-                <input type="month" id="grad" name="graduation_month">
+                <input type="month" id="grad" name="grad">
             </fieldset>
 
             <fieldset>
@@ -111,25 +111,25 @@
 
                 <em><p>Select all areas in which you have experience:</p></em>
                     <input type="checkbox" id="prog" name="skills" value="Programming">
-                    <label for="prog">Programming</label><br>
+                    <label for="prog">Programming</label>
 
                     <input type="checkbox" id="embsys" name="skills" value="Embedded Systems">
-                    <label for="embsys">Embedded Systems</label><br>
+                    <label for="embsys">Embedded Systems</label>
 
                     <input type="checkbox" id="elec" name="skills" value="Electronics">
                     <label for="elec">Electronics</label><br>
 
                     <input type="checkbox" id="compnet" name="skills" value="Computer Networks">
-                    <label for="compnet">Computer Networks</label><br>
+                    <label for="compnet">Computer Networks</label>
 
                     <input type="checkbox" id="telecom" name="skills" value="Telecommunications">
-                    <label for="telecom">Telecommunications</label><br>
+                    <label for="telecom">Telecommunications</label>
 
                     <input type="checkbox" id="biomed" name="skills" value="Biomedical Instrumentation">
                     <label for="biomed">Biomedical Instrumentation</label><br>
 
                     <input type="checkbox" id="ai" name="skills" value="Artificial Intelligence / Machine Learning">
-                    <label for="ai">Artificial Intelligence / Machine Learning</label><br>
+                    <label for="ai">Artificial Intelligence / Machine Learning</label>
 
                     <input type="checkbox" id="signal" name="skills" value="Signal Processing">
                     <label for="signal">Signal Processing</label><br><br>
@@ -153,7 +153,7 @@
                 <legend id="fyp">4. Final Year Project</legend>
 
                 <label for="project_title">Proposed Project Title:</label>
-                <input type="text" id="project_title" name="project_title" placeholder="Enter a tentative project title"><br><br>
+                <input type="text" id="project_title" name="project_title" placeholder="Enter a tentative project title">
 
                 <label for="project_area">Preferred Project Area:</label>
                 <select id="project_area" name="project_area">
@@ -179,11 +179,11 @@
                     </optgroup>
                 </select><br><br>
             
-                <label for="description">Brief Project Description:</label><br>
+                <label for="description">Brief Project Description:</label>
                 <textarea id="description" name="description" placeholder="Describe your project in a few sentences..." rows="5" cols="50"></textarea><br><br>
 
                 <label for="team_size">Preferred Team Size:</label>
-                <input type="number" id="team_size" name="team_size" value="2"><br><br>
+                <input type="number" id="team_size" name="team_size" value="2">
 
                 <label for="project_color">Choose a color for your project dashboard:</label>
                 <input type="color" id="project_color" name="project_color" value="#c5a968"><br><br>

@@ -3,25 +3,72 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}My Web Programming Portfolio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" 
           href="{{ url_for('static', filename='my_styles.css') }}" />
     {% block head %}{% endblock %}
 </head>
 
 <body>
-    
+
+    <div id="page-loader" role="status" aria-live="polite">
+        <div class="loader-spinner"></div>
+        <p>Loading page...</p>
+    </div>
+
+    <div id="global-error" role="alert" hidden>
+        <p>Something went wrong. Please try again.</p>
+        <button onclick="location.reload()">Retry</button>
+    </div>
+
     <header>
         <h1>Web Programming Portfolio — Andy-Joe Haddad</h1>
         <em><p>{% block header_subtitle %}A live site that grows one page or feature every week.{% endblock %}</p></em>
     </header>
         
-    
+
+    <button id="menu-toggle">☰</button>
+
+    <aside id="side-menu">
+        <button id="menu-close">×</button>
+
+        <h3><a href="/" aria-label="Home"><strong>Home</strong></a></h3>
+
+        <h3>History</h3>
+        <ul>
+            <li><a href="/internet-history">Week 2 - History of the Internet</a></li>
+            <li><a href="/web-history">Week 2 - History of the Web</a></li>
+            <li><a href="/internet-history-ai">Week 2 - Internet History (AI)</a></li>
+            <li><a href="/web-history-ai">Week 2 - Web History (AI)</a></li>
+        </ul>
+
+        <h3>HTML Portfolio</h3>
+        <ul>
+            <li><a href="/nocss-index">Week 3 - No CSS Portfolio</a></li>
+        </ul>
+
+        <h3>Forms</h3>
+        <ul>
+            <li><a href="/submit-profile">Week 4 - HTML Profile Form</a></li>
+            <li><a href="/submit-profile-js">Week 6 - JS Profile Form</a></li>
+            <li><a href="/profile-validated">Week 8 - Python Validation</a></li>
+        </ul>
+
+        <h3>Quiz Applications</h3>
+        <ul>
+            <li><a href="/quiz">Week 5 - Quiz Application</a></li>
+            <li><a href="/live-quiz">Week 7 - Live Quiz</a></li>
+        </ul>
+    </aside>
 
     <main> 
-    <h4><a href="/"><strong>⌂</strong></a></h4>
-    <h4><a href="#top"><strong>⋀</strong></a></h4>
+    <h4><a href="/" aria-label="Home"><strong>⌂</strong></a></h4>
+    <h4><a href="#top" aria-label="Back to top"><strong>⋀</strong></a></h4>
     {% block main %} {% endblock %} 
     </main>
 
@@ -29,6 +76,45 @@
         <em><p>Web Programming — built with Flask and deployed on Render.</p>
         <p>This website is created for educational purposes only, as part of the GIN446 - Web Programming course, School of Engineering, USEK. (Fall 2026-2027)</p></em>
     </footer>
+
+    <script>
+        const menu = document.getElementById("side-menu");
+        const openButton = document.getElementById("menu-toggle");
+        const closeButton = document.getElementById("menu-close");
+
+        function closeMenu() {
+            menu.classList.remove("active");
+        }
+
+        openButton.addEventListener("click", function () {
+            menu.classList.toggle("active");
+        });
+
+        closeButton.addEventListener("click", closeMenu);
+
+        // Close when clicking outside the menu
+        document.addEventListener("click", function (e) {
+            if (!menu.contains(e.target) && !openButton.contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        // Close with Escape
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeMenu();
+            }
+        });
+
+        //if wifi is slow show loading and error messages
+        window.addEventListener("load", function () {
+            document.getElementById("page-loader").style.display = "none";
+        });
+
+        window.addEventListener("error", function () {
+            document.getElementById("global-error").hidden = false;
+        });
+    </script>
 
 </body>
 

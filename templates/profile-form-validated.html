@@ -4,7 +4,7 @@
 
 {% block head %}
     <link rel="stylesheet" 
-        href="{{ url_for('static', filename='form_style.css') }}"/>
+        href="{{ url_for('static', filename='form_style_py.css') }}"/>
 {% endblock %}
 
 <body>
@@ -100,11 +100,11 @@
 
                     <input type="radio" id="summer" name="graduation" value="Summer" {% if data.get('graduation')=='Summer' %}checked{% endif %}> Summer
 
-                    <input type="radio" id="fall" name="graduation" value="Fall" {% if data.get('graduation')=='Fall' %}checked{% endif %}> Fall <br>
+                    <input type="radio" id="fall" name="graduation" value="Fall" {% if data.get('graduation')=='Fall' %}checked{% endif %}> Fall
                     {{ err('graduation') }}<br><br>
 
                 <label for="grad">Expected Graduation Month & Year:</label>
-                <input type="month" id="grad" name="grad"><br>
+                <input type="month" id="grad" name="grad">
                 {{ err('grad') }}
 
             </fieldset>
@@ -114,7 +114,7 @@
                 <em><p>*Have you completed an engineering internship?</p></em>
                     <input type="radio" id="yes" name="internship_completed" value="yes" {% if data.get('internship_completed')=='yes' %}checked{% endif %} required> Yes
 
-                    <input type="radio" id="no" name="internship_completed" value="no" {% if data.get('internship_completed')=='no' %}checked{% endif %} required> No <br>
+                    <input type="radio" id="no" name="internship_completed" value="no" {% if data.get('internship_completed')=='no' %}checked{% endif %} required> No
                     {{ err('internship_completed') }} 
             </fieldset>
 
@@ -212,7 +212,7 @@
 
             <fieldset id="submission">
                 <legend>5. *Submission</legend>
-                <input type="checkbox" id="confirmation" name="confirmation" value="Yes" {% if data.get('confirmation') == 'Yes' %}checked{% endif %} required> I confirm that the information provided is accurate.<br>
+                <input type="checkbox" id="confirmation" name="confirmation" value="Yes" {% if data.get('confirmation') == 'Yes' %}checked{% endif %} required> I confirm that the information provided is accurate.
                 {{ err('confirmation') }} <br><br>
 
                 <input type="submit" value="Submit Form" onclick="alert('Your form is Previewed to be Submitted')">

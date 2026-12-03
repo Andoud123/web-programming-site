@@ -161,12 +161,12 @@ nav > a:focus-visible, nav > a:target {
 }
 #side-menu h3 {
     text-align:left; font-size:17px; margin:22px 0 10px; padding-bottom:8px;
-    border-bottom:1px solid #b89b5e;
+    border-bottom:1px solid #b89b5e; color: var(--accent);
 }
 #side-menu ul { display:block; list-style:none; padding:0; margin:10px 0; }
 #side-menu li { display:block; margin:5px 0; }
 #side-menu a {
-    display:block; padding:9px 10px; color:#f5f2ee; text-decoration:none;
+    display:block; padding:9px 10px; color:var(--text); text-decoration:none;
     text-align:left; border-radius:6px; transition:background .2s ease;
 }
 #side-menu a:hover { background:rgba(184,155,94,.18); }
